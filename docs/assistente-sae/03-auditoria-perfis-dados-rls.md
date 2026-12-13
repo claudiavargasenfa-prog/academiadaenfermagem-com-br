@@ -110,3 +110,51 @@ A leitura do arquivo de tipos não permite concluir quais tabelas têm RLS habil
 
 ---
 **Status:** auditoria estática parcial concluída; segurança RLS e esquema implantado ainda não certificados.
+
+
+## 10. Complemento — leitura de migrações SQL
+
+Foram examinadas migrações iniciais de criação de tabelas e políticas, migrações de evolução de assinaturas/trilhas e migrações finais de setembro/outubro de 2026. Esta leitura é amostral e direcionada; o diretório contém 128 arquivos SQL na branch consultada. Não representa revisão linha a linha de todas as migrações nem comprova que todas tenham sido aplicadas ao projeto Supabase ativo.
+
+### 10.1 Controles positivos identificados no código de migração
+
+- `user_roles`: RLS habilitada; política de leitura do próprio papel e leitura administrativa condicionada a `has_role`.
+- `profiles`: RLS habilitada; leitura, inserção e atualização do próprio perfil; leitura administrativa condicionada a papel.
+- `subscriptions` e `user_app_access`: políticas de leitura pelo titular e leitura administrativa; não foi identificada concessão geral de escrita ao usuário nas migrações iniciais examinadas.
+- `user_subscriptions`: leitura pelo titular ou administrador e escrita administrativa condicionada a `has_role`.
+- `admin_actions`: políticas de leitura e inserção condicionadas ao papel de administrador.
+- Migrações posteriores restringem execução de funções `SECURITY DEFINER` e movem funções auxiliares de autorização para o schema `private`, mantendo wrappers públicos com privilégios explicitamente definidos.
+
+### 10.2 Achado prioritário — atualização ampla em relatorio_uses
+
+Na migração `20260615185325_30e449fb-37d0-4f15-bc7a-52634f7c773a.sql`, há concessão de `SELECT, INSERT, UPDATE, DELETE` para `authenticated` em `relatorio_uses`. A política de UPDATE exige que `auth.uid() = user_id`, mas não apresenta `WITH CHECK` nem restringe as colunas atualizáveis. O mesmo conjunto de migrações cria a função `consume_relatorio_open` como `SECURITY DEFINER`, com atualização atômica do saldo.
+
+**Risco a validar:** se a política e os grants estiverem ativos como descritos, o titular poderá tentar atualizar diretamente campos como `opens_left` e `total_opens`, contornando o consumo previsto pela função. A política de linha limita quais registros são atingidos, mas não limita quais colunas o usuário pode alterar.
+
+**Correção a projetar, não aplicada:** retirar o UPDATE direto do papel `authenticated` e manter a alteração de saldo exclusivamente por função controlada, ou adotar mecanismo equivalente com privilégios por coluna e validação robusta. Antes de alterar, verificar todas as telas e fluxos que hoje atualizam essa tabela.
+
+### 10.3 Achado prioritário — categoria editável no perfil
+
+A migração inicial permite ao titular atualizar sua própria linha em `profiles`. Migração posterior adiciona `categoria` com valores acadêmico, técnico ou enfermeiro. A política de linha não restringe quais colunas podem ser alteradas.
+
+**Risco a validar:** um usuário pode tentar modificar a própria categoria, se os privilégios de coluna e a política implantada permitirem. O campo não pode autorizar diagnóstico, prescrição ou qualquer ato profissional. Categoria de cadastro é atributo de produto, não credencial profissional.
+
+**Correção a projetar:** separar preferências/trilha educacional de credenciais e permissões profissionais; validar atribuições privilegiadas no servidor e manter alterações de papel profissional sob processo administrativo controlado e auditável.
+
+### 10.4 Funções privilegiadas e RPCs públicas
+
+As migrações mostram uma sequência de ajustes de privilégios em funções `SECURITY DEFINER`, inclusive `has_role` e `has_app_access`, com transferência de implementações internas para o schema `private` e wrappers públicos `SECURITY INVOKER`. Também há função `get_manual_estagio_content` definida como `SECURITY DEFINER` e liberada para `anon`, aparentemente para conteúdo público de um mini aplicativo.
+
+Essas decisões não são automaticamente vulnerabilidades. É necessário revisar o corpo de cada função, o `search_path`, os privilégios por papel e se os dados retornados são de fato públicos. O conteúdo educacional público deve ser separado de qualquer dado assistencial.
+
+### 10.5 Cadastro de leads
+
+A migração `20261016165101_368531d6-39ab-4b9f-8025-0dfed5c338a7.sql` cria `manual_leads`, permite INSERT anônimo/autenticado e condiciona SELECT/DELETE ao papel administrativo. A inserção pública é compatível com um formulário de captação, mas exige proteção contra abuso, retenção definida e tratamento adequado dos dados pessoais coletados.
+
+### 10.6 Limites e próximos testes
+
+Não foi possível confirmar, somente pelo GitHub, se as migrações foram todas aplicadas no banco ativo, se existem alterações manuais no Supabase ou se os grants efetivos correspondem ao histórico versionado. Também não foi concluída a revisão de todas as 128 migrações, Edge Functions e funções SQL.
+
+Antes de declarar RLS aprovada, executar testes com contas separadas (anônimo, aluno, administrador e perfis de teste), incluindo tentativas de alterar categoria, papel, assinatura, saldo de uso e dados pertencentes a outro usuário. Os testes devem ocorrer em ambiente de desenvolvimento/homologação, sem dados reais de pacientes.
+
+**Classificação provisória:** revisão de segurança parcial; dois controles de autorização/colunas merecem correção ou validação prioritária. Nenhuma alteração foi aplicada ao Supabase.
