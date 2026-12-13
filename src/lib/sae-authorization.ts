@@ -186,7 +186,7 @@ export function authorizeSaeAction(
     return deny("role_not_permitted");
   }
 
-  if (TECHNICIAN_AND_ASSISTANT_ACTIONS.includes(action) || action === "view_patient_record") {
+  if (TECHNICIAN_AND_ASSISTANT_ACTIONS.includes(action) || action === "view_patient_record" || action === "sign_own_professional_record") {
     return { allowed: true, reason: "allowed" };
   }
 
