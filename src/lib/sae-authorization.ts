@@ -182,7 +182,7 @@ export function authorizeSaeAction(
     return { allowed: true, reason: "allowed" };
   }
 
-  if (NURSE_ONLY_ACTIONS.includes(action) || action === "sign_own_professional_record") {
+  if (NURSE_ONLY_ACTIONS.includes(action)) {
     return deny("role_not_permitted");
   }
 
