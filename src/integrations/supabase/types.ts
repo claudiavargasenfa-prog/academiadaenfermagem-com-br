@@ -23,6 +23,7 @@ export type Database = {
           id: string
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id?: string | null
@@ -49,6 +50,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -82,6 +84,7 @@ export type Database = {
           is_broadcast: boolean
           title: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           body: string
@@ -111,6 +114,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           app_id: string
           created_at?: string
@@ -149,6 +153,7 @@ export type Database = {
           updated_by: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           key: string
@@ -183,6 +188,7 @@ export type Database = {
           updated_at: string
           whatsapp_group_url: string | null
         }
+        ComputedFields: never
         Insert: {
           bg_color?: string | null
           codigo?: string | null
@@ -219,6 +225,54 @@ export type Database = {
         }
         Relationships: []
       }
+      clinical_encounters: {
+        Row: {
+          created_at: string
+          ended_at: string | null
+          environment: Database["public"]["Enums"]["care_environment"]
+          id: string
+          owner_id: string
+          patient_id: string
+          sector: string | null
+          started_at: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ended_at?: string | null
+          environment: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          owner_id?: string
+          patient_id: string
+          sector?: string | null
+          started_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          ended_at?: string | null
+          environment?: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          owner_id?: string
+          patient_id?: string
+          sector?: string | null
+          started_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clinical_encounters_patient_id_owner_id_environment_fkey"
+            columns: ["patient_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "patient_records"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
       diagnosticos_aede: {
         Row: {
           bloco: string
@@ -233,6 +287,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bloco: string
           bloco_label: string
@@ -272,6 +327,7 @@ export type Database = {
           ordem: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aprazamento?: string | null
           conduta_cde: string
@@ -315,6 +371,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           device_id?: string | null
@@ -349,6 +406,7 @@ export type Database = {
           perfil: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -376,6 +434,7 @@ export type Database = {
           section_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           app_id: string
           codigo?: number | null
@@ -435,6 +494,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           content_md?: string | null
@@ -476,7 +536,7 @@ export type Database = {
       mini_apps: {
         Row: {
           audio_url: string | null
-          badges: Json
+          badges: NonNullable<Json>
           cakto_checkout_url: string | null
           cakto_product_id: string | null
           content_md: string | null
@@ -501,9 +561,10 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
-          badges?: Json
+          badges?: NonNullable<Json>
           cakto_checkout_url?: string | null
           cakto_product_id?: string | null
           content_md?: string | null
@@ -530,7 +591,7 @@ export type Database = {
         }
         Update: {
           audio_url?: string | null
-          badges?: Json
+          badges?: NonNullable<Json>
           cakto_checkout_url?: string | null
           cakto_product_id?: string | null
           content_md?: string | null
@@ -557,6 +618,361 @@ export type Database = {
         }
         Relationships: []
       }
+      nursing_assessments: {
+        Row: {
+          anamnesis: NonNullable<Json>
+          assessed_at: string
+          author_id: string
+          created_at: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          evidence: NonNullable<Json>
+          id: string
+          owner_id: string
+          physical_exam: NonNullable<Json>
+          revises_id: string | null
+          revision: number
+          status: string
+          updated_at: string
+          vital_signs: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          anamnesis?: NonNullable<Json>
+          assessed_at?: string
+          author_id?: string
+          created_at?: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          evidence?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          physical_exam?: NonNullable<Json>
+          revises_id?: string | null
+          revision?: number
+          status?: string
+          updated_at?: string
+          vital_signs?: NonNullable<Json>
+        }
+        Update: {
+          anamnesis?: NonNullable<Json>
+          assessed_at?: string
+          author_id?: string
+          created_at?: string
+          encounter_id?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          evidence?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          physical_exam?: NonNullable<Json>
+          revises_id?: string | null
+          revision?: number
+          status?: string
+          updated_at?: string
+          vital_signs?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_assessments_encounter_id_owner_id_environment_fkey"
+            columns: ["encounter_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+          {
+            foreignKeyName: "nursing_assessments_revises_id_fkey"
+            columns: ["revises_id"]
+            isOneToOne: false
+            referencedRelation: "nursing_assessments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nursing_diagnoses: {
+        Row: {
+          adec_code: string
+          author_id: string
+          created_at: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id: string
+          kind: string
+          owner_id: string
+          priority: number | null
+          snapshot: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          adec_code: string
+          author_id?: string
+          created_at?: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          kind?: string
+          owner_id?: string
+          priority?: number | null
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          adec_code?: string
+          author_id?: string
+          created_at?: string
+          encounter_id?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          kind?: string
+          owner_id?: string
+          priority?: number | null
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_diagnoses_encounter_id_owner_id_environment_fkey"
+            columns: ["encounter_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
+      nursing_evolutions: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id: string
+          owner_id: string
+          recorded_at: string
+          revises_id: string | null
+          revision: number
+          status: string
+          structured: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          content: string
+          created_at?: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          owner_id?: string
+          recorded_at?: string
+          revises_id?: string | null
+          revision?: number
+          status?: string
+          structured?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          encounter_id?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          owner_id?: string
+          recorded_at?: string
+          revises_id?: string | null
+          revision?: number
+          status?: string
+          structured?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_evolutions_encounter_id_owner_id_environment_fkey"
+            columns: ["encounter_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+          {
+            foreignKeyName: "nursing_evolutions_revises_id_fkey"
+            columns: ["revises_id"]
+            isOneToOne: false
+            referencedRelation: "nursing_evolutions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nursing_implementation_checks: {
+        Row: {
+          created_at: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          executor_id: string
+          id: string
+          notes: string | null
+          outcome: string
+          owner_id: string
+          performed_at: string
+          prescription_id: string
+          scheduled_for: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          executor_id?: string
+          id?: string
+          notes?: string | null
+          outcome?: string
+          owner_id?: string
+          performed_at?: string
+          prescription_id: string
+          scheduled_for?: string | null
+        }
+        Update: {
+          created_at?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          executor_id?: string
+          id?: string
+          notes?: string | null
+          outcome?: string
+          owner_id?: string
+          performed_at?: string
+          prescription_id?: string
+          scheduled_for?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_implementation_checks_prescription_id_owner_id_env_fkey"
+            columns: ["prescription_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "nursing_prescriptions"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
+      nursing_plans: {
+        Row: {
+          author_id: string
+          created_at: string
+          diagnosis_id: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          expected_results: string | null
+          goals: NonNullable<Json>
+          id: string
+          owner_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          created_at?: string
+          diagnosis_id: string
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          expected_results?: string | null
+          goals?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          diagnosis_id?: string
+          encounter_id?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          expected_results?: string | null
+          goals?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_plans_diagnosis_id_owner_id_environment_fkey"
+            columns: ["diagnosis_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "nursing_diagnoses"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+          {
+            foreignKeyName: "nursing_plans_encounter_id_owner_id_environment_fkey"
+            columns: ["encounter_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
+      nursing_prescriptions: {
+        Row: {
+          author_id: string
+          created_at: string
+          diagnosis_id: string | null
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          frequency: string | null
+          id: string
+          intervention: string
+          owner_id: string
+          priority: string
+          schedule: NonNullable<Json>
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          created_at?: string
+          diagnosis_id?: string | null
+          encounter_id: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          frequency?: string | null
+          id?: string
+          intervention: string
+          owner_id?: string
+          priority?: string
+          schedule?: NonNullable<Json>
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          diagnosis_id?: string | null
+          encounter_id?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          frequency?: string | null
+          id?: string
+          intervention?: string
+          owner_id?: string
+          priority?: string
+          schedule?: NonNullable<Json>
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nursing_prescriptions_diagnosis_id_owner_id_environment_fkey"
+            columns: ["diagnosis_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "nursing_diagnoses"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+          {
+            foreignKeyName: "nursing_prescriptions_encounter_id_owner_id_environment_fkey"
+            columns: ["encounter_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
       orders: {
         Row: {
           amount_cents: number
@@ -573,6 +989,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string | null
@@ -605,20 +1022,112 @@ export type Database = {
         }
         Relationships: []
       }
+      patient_history_entries: {
+        Row: {
+          author_id: string
+          content: NonNullable<Json>
+          created_at: string
+          entry_type: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id: string
+          occurred_at: string
+          owner_id: string
+          patient_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          entry_type: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          occurred_at?: string
+          owner_id?: string
+          patient_id: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          entry_type?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          id?: string
+          occurred_at?: string
+          owner_id?: string
+          patient_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patient_history_entries_patient_id_owner_id_environment_fkey"
+            columns: ["patient_id", "owner_id", "environment"]
+            isOneToOne: false
+            referencedRelation: "patient_records"
+            referencedColumns: ["id", "owner_id", "environment"]
+          },
+        ]
+      }
+      patient_records: {
+        Row: {
+          birth_date: string | null
+          created_at: string
+          display_name: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          external_ref: string | null
+          id: string
+          institution_id: string | null
+          is_archived: boolean
+          owner_id: string
+          sex: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          birth_date?: string | null
+          created_at?: string
+          display_name: string
+          environment: Database["public"]["Enums"]["care_environment"]
+          external_ref?: string | null
+          id?: string
+          institution_id?: string | null
+          is_archived?: boolean
+          owner_id?: string
+          sex?: string | null
+          updated_at?: string
+        }
+        Update: {
+          birth_date?: string | null
+          created_at?: string
+          display_name?: string
+          environment?: Database["public"]["Enums"]["care_environment"]
+          external_ref?: string | null
+          id?: string
+          institution_id?: string | null
+          is_archived?: boolean
+          owner_id?: string
+          sex?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payment_webhooks: {
         Row: {
           created_at: string | null
           error_message: string | null
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           processed: boolean | null
           provider: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           processed?: boolean | null
           provider: string
         }
@@ -626,7 +1135,7 @@ export type Database = {
           created_at?: string | null
           error_message?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed?: boolean | null
           provider?: string
         }
@@ -644,6 +1153,7 @@ export type Database = {
           subscription_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consumed_at?: string | null
           created_at?: string
@@ -679,13 +1189,14 @@ export type Database = {
           id: string
           is_active: boolean
           period_days: number
-          perks: Json
+          perks: NonNullable<Json>
           plan_slug: string
           price_cents: number
           report_quota: number
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_period: string
           bonus_app_included?: boolean
@@ -696,7 +1207,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           period_days: number
-          perks?: Json
+          perks?: NonNullable<Json>
           plan_slug: string
           price_cents: number
           report_quota?: number
@@ -713,7 +1224,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           period_days?: number
-          perks?: Json
+          perks?: NonNullable<Json>
           plan_slug?: string
           price_cents?: number
           report_quota?: number
@@ -735,6 +1246,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           created_at?: string
@@ -773,6 +1285,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cakto_order_id?: string | null
           created_at?: string
@@ -818,6 +1331,7 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -854,6 +1368,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -893,6 +1408,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cakto_checkout_url?: string | null
           cakto_link_migracao?: string | null
@@ -943,6 +1459,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cakto_subscription_id?: string | null
           cancelled_at?: string | null
@@ -975,6 +1492,102 @@ export type Database = {
           },
         ]
       }
+      training_attempts: {
+        Row: {
+          answer: NonNullable<Json>
+          created_at: string
+          evaluation: NonNullable<Json>
+          id: string
+          owner_id: string
+          score: number | null
+          session_id: string
+          step: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: NonNullable<Json>
+          created_at?: string
+          evaluation?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          score?: number | null
+          session_id: string
+          step: string
+        }
+        Update: {
+          answer?: NonNullable<Json>
+          created_at?: string
+          evaluation?: NonNullable<Json>
+          id?: string
+          owner_id?: string
+          score?: number | null
+          session_id?: string
+          step?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_attempts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "training_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      training_sessions: {
+        Row: {
+          created_at: string
+          encounter_id: string | null
+          finished_at: string | null
+          id: string
+          max_score: number | null
+          owner_id: string
+          patient_template_id: string | null
+          scenario_slug: string | null
+          score: number | null
+          started_at: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          encounter_id?: string | null
+          finished_at?: string | null
+          id?: string
+          max_score?: number | null
+          owner_id?: string
+          patient_template_id?: string | null
+          scenario_slug?: string | null
+          score?: number | null
+          started_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          encounter_id?: string | null
+          finished_at?: string | null
+          id?: string
+          max_score?: number | null
+          owner_id?: string
+          patient_template_id?: string | null
+          scenario_slug?: string | null
+          score?: number | null
+          started_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_sessions_encounter_id_fkey"
+            columns: ["encounter_id"]
+            isOneToOne: false
+            referencedRelation: "clinical_encounters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       trial_fingerprints: {
         Row: {
           blocked: boolean
@@ -986,6 +1599,7 @@ export type Database = {
           phone_digits: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           created_at?: string
@@ -1019,6 +1633,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cakto_order_id?: string | null
           created_at?: string
@@ -1062,6 +1677,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           app_name?: string | null
           app_slug?: string | null
@@ -1110,6 +1726,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_response?: string | null
           category: string
@@ -1145,6 +1762,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1177,6 +1795,7 @@ export type Database = {
           user_id: string
           was_trial: boolean
         }
+        ComputedFields: never
         Insert: {
           billing_period?: string
           bonus_app_slug?: string | null
@@ -1223,6 +1842,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -1257,6 +1877,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -1293,6 +1914,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -1332,18 +1954,19 @@ export type Database = {
           event_type: string
           external_id: string | null
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string | null
           provider: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
           event_type: string
           external_id?: string | null
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string | null
           provider: string
           status?: string
@@ -1354,7 +1977,7 @@ export type Database = {
           event_type?: string
           external_id?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string | null
           provider?: string
           status?: string
@@ -1371,9 +1994,15 @@ export type Database = {
         Returns: number
       }
       create_annual_order: { Args: { _plan_slug: string }; Returns: string }
-      create_escala_order: { Args: never; Returns: string }
-      expire_finished_trials: { Args: never; Returns: number }
-      get_manual_estagio_content: { Args: never; Returns: string }
+      create_escala_order: { Args: Record<PropertyKey, never>; Returns: string }
+      expire_finished_trials: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      get_manual_estagio_content: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_mini_app_meta: {
         Args: { _slug: string }
         Returns: {
@@ -1436,7 +2065,7 @@ export type Database = {
             }[]
           }
       list_mini_apps_catalog: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           badges: Json
           cakto_checkout_url: string
@@ -1506,6 +2135,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "aluno"
+      care_environment: "training" | "clinical"
       mini_app_kind: "basico" | "extra" | "relatorio"
       subscription_status: "active" | "cancelled" | "past_due" | "pending"
     }
@@ -1636,6 +2266,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "aluno"],
+      care_environment: ["training", "clinical"],
       mini_app_kind: ["basico", "extra", "relatorio"],
       subscription_status: ["active", "cancelled", "past_due", "pending"],
     },

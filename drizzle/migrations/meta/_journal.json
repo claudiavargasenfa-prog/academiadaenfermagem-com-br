@@ -29,6 +29,13 @@
       "when": 1795101137288,
       "tag": "0003_escala_2027_payment",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797267909718,
+      "tag": "0004_clinical_training_foundation",
+      "breakpoints": true
     }
   ]
 }
