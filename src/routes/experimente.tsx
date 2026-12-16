@@ -104,7 +104,25 @@ function ExperimentePage() {
 
   return (
     <AppShell publicRoute hideReferences>
-      <main className="min-h-screen bg-[#06130F] text-white">
+      <main className="academia-experience relative -mx-4 -mt-6 min-h-screen overflow-hidden bg-[#06130F] text-white md:-mx-8 lg:-mx-12">
+        <style>{`
+          .academia-experience { isolation:isolate; background-image:radial-gradient(ellipse at 8% 15%,rgba(22,163,104,.13),transparent 34%),radial-gradient(ellipse at 92% 48%,rgba(217,167,73,.08),transparent 30%),linear-gradient(180deg,#06130f 0%,#071710 48%,#06130f 100%); }
+          .academia-experience:before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(196,225,207,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(196,225,207,.07) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 72%); }
+          .academia-experience > section { position:relative; }
+          .academia-experience > section:first-of-type { min-height:640px;display:flex;align-items:center;border:0;border-radius:0 0 42px 42px;box-shadow:0 35px 90px rgba(0,0,0,.26); }
+          .academia-experience > section:first-of-type:after { content:"";position:absolute;inset:auto 8% -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(235,196,111,.55),rgba(75,190,135,.45),transparent); }
+          .academia-experience h1,.academia-experience h2 { text-wrap:balance; }
+          .academia-experience a,.academia-experience button { -webkit-tap-highlight-color:transparent; }
+          .academia-experience a:focus-visible,.academia-experience button:focus-visible,.academia-experience input:focus-visible,.academia-experience textarea:focus-visible { outline:2px solid #f2d28c;outline-offset:3px; }
+          .academia-experience .rounded-3xl.border { box-shadow:0 24px 70px rgba(0,0,0,.18); }
+          .academia-experience .rounded-2xl.border { transition:transform .25s ease,border-color .25s ease,background-color .25s ease,box-shadow .25s ease; }
+          .academia-experience .rounded-2xl.border:hover { transform:translateY(-3px);border-color:rgba(179,225,195,.32);box-shadow:0 15px 32px rgba(0,0,0,.16); }
+          .academia-experience #demonstracao { scroll-margin-top:100px; }
+          .academia-experience #demonstracao > div { box-shadow:0 35px 100px rgba(0,0,0,.38),0 0 0 1px rgba(176,222,191,.05); }
+          .academia-experience footer { background:linear-gradient(180deg,rgba(8,27,19,.1),rgba(2,10,7,.8)); }
+          @media(max-width:767px){.academia-experience > section:first-of-type{min-height:auto;border-radius:0 0 28px 28px}.academia-experience:before{background-size:36px 36px}.academia-experience #demonstracao{scroll-margin-top:80px}}
+          @media(prefers-reduced-motion:reduce){.academia-experience *{scroll-behavior:auto!important;transition:none!important}}
+        `}</style>
         <section className="relative isolate overflow-hidden border-b border-emerald-300/15 bg-[radial-gradient(ellipse_at_75%_20%,rgba(30,112,79,.35),transparent_45%),linear-gradient(135deg,#06130F_0%,#0B211A_55%,#102B22_100%)]">
           <div className="pointer-events-none absolute -right-24 -top-20 h-96 w-96 rounded-full border border-emerald-200/10" />
           <div className="pointer-events-none absolute -right-10 top-8 h-72 w-72 rounded-full border border-amber-300/15" />
@@ -154,6 +172,14 @@ function ExperimentePage() {
                 <div className="mt-3 flex items-center justify-between rounded-xl bg-emerald-300/10 px-4 py-3"><span className="text-xs text-emerald-100/80">Etapas conectadas em uma única experiência</span><Workflow className="h-5 w-5 text-amber-200"/></div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="relative z-10 mx-auto -mt-2 max-w-7xl px-4 sm:px-6">
+          <div className="grid overflow-hidden rounded-2xl border border-emerald-100/10 bg-[#0C2118]/95 shadow-2xl shadow-black/30 sm:grid-cols-3">
+            <div className="flex items-center gap-4 border-b border-white/10 px-5 py-5 sm:border-b-0 sm:border-r"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-300/10 text-emerald-200"><ClipboardList className="h-5 w-5"/></span><div><p className="text-sm font-black text-white">Processo integrado</p><p className="mt-1 text-xs text-emerald-50/55">As etapas se conectam</p></div></div>
+            <div className="flex items-center gap-4 border-b border-white/10 px-5 py-5 sm:border-b-0 sm:border-r"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-200/10 text-amber-200"><Stethoscope className="h-5 w-5"/></span><div><p className="text-sm font-black text-white">Raciocínio clínico</p><p className="mt-1 text-xs text-emerald-50/55">Organização dos achados</p></div></div>
+            <div className="flex items-center gap-4 px-5 py-5"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-200/10 text-sky-200"><FileCheck2 className="h-5 w-5"/></span><div><p className="text-sm font-black text-white">Prescrição estruturada</p><p className="mt-1 text-xs text-emerald-50/55">Prévia visual dos cuidados</p></div></div>
           </div>
         </section>
 
