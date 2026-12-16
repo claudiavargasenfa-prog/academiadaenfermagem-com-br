@@ -50,6 +50,7 @@ function ExperimentePage() {
   const [patientName, setPatientName] = useState("Paciente demonstrativo");
   const [selectedCare, setSelectedCare] = useState<string[]>(["vitals", "pain", "mobility", "dressing"]);
   const [generated, setGenerated] = useState(false);
+  const [evolutionNote, setEvolutionNote] = useState("Paciente permanece em observação. Reavaliar achados e resposta aos cuidados conforme plano assistencial.");
 
   const selectedFindings = useMemo(() => findings.filter((f) => selected.includes(f.id)), [selected]);
   const selectedNeeds = useMemo(() => Array.from(new Set(selectedFindings.map((f) => f.need))), [selectedFindings]);
@@ -85,6 +86,9 @@ function ExperimentePage() {
     "",
     "PLANEJAMENTO E PRESCRIÇÃO DEMONSTRATIVA",
     ...prescription.map((c, i) => (i + 1) + ". " + c.label + " — " + c.frequency + ". " + c.detail),
+    "",
+    "EVOLUÇÃO DEMONSTRATIVA",
+    evolutionNote,
     "",
     "Nota: conteúdo ilustrativo. A avaliação, os julgamentos clínicos e as condutas devem ser definidos e validados pelo enfermeiro responsável, considerando o paciente real e os protocolos institucionais.",
   ].join("\n");
@@ -192,6 +196,26 @@ function ExperimentePage() {
                           <span><span className="block text-xs font-bold">{f.label}</span><span className="mt-1 block text-[11px] leading-5 text-emerald-50/50">{f.detail}</span></span>
                         </button>)}
                       </div>
+                      {step === 1 ? (
+                        <div className="mt-4 rounded-xl border border-amber-200/20 bg-amber-200/5 p-4">
+                          <p className="text-xs font-black text-amber-100">2. Análise das informações</p>
+                          <p className="mt-2 text-[11px] leading-5 text-emerald-50/60">Revise as necessidades que emergem dos dados selecionados. A relação abaixo é ilustrativa e exige validação do enfermeiro.</p>
+                          <div className="mt-3 flex flex-wrap gap-2">{selectedNeeds.map((n) => <span key={n} className="rounded-full bg-amber-200/10 px-3 py-2 text-[10px] font-semibold text-amber-100">{n}</span>)}</div>
+                        </div>
+                      ) : null}
+                      {step === 2 ? (
+                        <div className="mt-4 rounded-xl border border-sky-200/20 bg-sky-200/5 p-4">
+                          <p className="text-xs font-black text-sky-100">3. Planejamento dos cuidados</p>
+                          <p className="mt-2 text-[11px] leading-5 text-emerald-50/60">Selecione exemplos de cuidados para compor o plano demonstrativo. A seleção não equivale a uma prescrição clínica válida.</p>
+                          <div className="mt-3 space-y-2">{careOptions.map((care) => <button key={care.id} onClick={() => toggleCare(care.id)} className={"flex w-full items-center gap-2 rounded-lg border p-2 text-left text-[10px] " + (selectedCare.includes(care.id) ? "border-emerald-300/50 bg-emerald-300/10 text-emerald-50" : "border-white/10 text-emerald-50/60")}><span className="w-4">{selectedCare.includes(care.id) ? "✓" : "○"}</span>{care.label}</button>)}</div>
+                        </div>
+                      ) : null}
+                      {step === 3 ? (
+                        <label className="mt-4 block rounded-xl border border-violet-200/20 bg-violet-200/5 p-4 text-xs font-black text-violet-100">4. Evolução e reavaliação
+                          <textarea value={evolutionNote} onChange={(e) => setEvolutionNote(e.target.value)} rows={4} className="mt-3 w-full rounded-lg border border-white/10 bg-black/20 p-3 text-xs font-normal leading-5 text-white outline-none focus:border-violet-200/60" />
+                          <span className="mt-2 block text-[10px] font-normal leading-5 text-emerald-50/50">Campo livre apenas para este exemplo fictício. A evolução real deve refletir os achados e respostas efetivamente observados.</span>
+                        </label>
+                      ) : null}
                       <div className="mt-5 flex flex-wrap gap-2">
                         <button onClick={() => setStep(Math.min(step + 1, 3))} disabled={selected.length === 0} className="rounded-xl bg-amber-200 px-4 py-3 text-xs font-black text-emerald-950 transition hover:bg-amber-100 disabled:opacity-40">Avançar etapa <ArrowRight className="ml-1 inline h-4 w-4"/></button>
                         <button onClick={resetDemo} className="rounded-xl border border-white/15 px-4 py-3 text-xs font-bold text-emerald-50/70 hover:bg-white/5"><RotateCcw className="mr-1 inline h-3.5 w-3.5"/> Reiniciar</button>
