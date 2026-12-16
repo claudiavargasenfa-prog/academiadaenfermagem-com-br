@@ -245,6 +245,7 @@ function ExperimentePage() {
                       <div className="mt-4 border-t border-slate-200 pt-3 text-[9px] leading-4 text-slate-400">Exemplo educacional. A prescrição válida deve ser elaborada e assinada pelo enfermeiro responsável, individualizada e adequada ao contexto assistencial.</div>
                     </div>
                   )}
+                  {generated && mode === "prescricao" ? <div className="mb-3 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-3 py-2 text-[10px] font-semibold text-emerald-100">Prévia atualizada: {prescription.length} cuidados selecionados para este exemplo.</div> : null}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <p className="text-[10px] text-emerald-50/45">Conteúdo temporário nesta demonstração.</p>
                     <button onClick={copySummary} className="inline-flex items-center gap-2 rounded-lg border border-emerald-200/20 px-3 py-2 text-[10px] font-bold text-emerald-100/80 transition hover:bg-white/5"><Copy className="h-3.5 w-3.5"/> Copiar resumo</button>
